@@ -83,7 +83,7 @@ export default function Contact() {
           <div className="contact-intro">
             <h3>Let's Connect & Collaborate</h3>
             <p>
-              Whether you have a project idea, want to discuss software engineering, or just want to say hi—my inbox is always open.
+              Whether you have a project idea, want to discuss Python development, or just want to say hi—my inbox is always open.
             </p>
           </div>
           <div className="contact-details">
@@ -146,9 +146,9 @@ export default function Contact() {
                 </svg>
               </div>
               <div className="contact-text">
-                <h4>Availability</h4>
+                <h4>Current Role</h4>
                 <p>
-                  <span className="pulse-dot"></span> Open for Roles & Internships
+                  <span className="pulse-dot"></span> Python Developer Intern @ Axisray
                 </p>
               </div>
             </div>

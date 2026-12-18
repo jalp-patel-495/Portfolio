@@ -33,7 +33,7 @@ export default function Navbar({ activeSection, onOpenResume, theme, onToggleThe
           <div className="logo-name">
             Jalp Patel <span className="logo-dot"></span>
           </div>
-          <div className="logo-role">Software Developer</div>
+          <div className="logo-role">Python Developer Intern</div>
         </div>
       </div>
       <ul className={`nav-links ${menuOpen ? 'active' : ''}`}>

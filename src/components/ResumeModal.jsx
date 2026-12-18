@@ -84,7 +84,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               JALP PATEL
             </h2>
             <p style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '0.8rem' }}>
-              Software Development Intern | Computer Engineering Student
+              Python Developer Intern @ Axisray | Computer Engineering Student
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '15px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
               <span>📍 Ahmedabad, India</span>
@@ -99,8 +99,24 @@ export default function ResumeModal({ isOpen, onClose }) {
               Professional Summary
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', margin: 0, textAlign: 'justify' }}>
-              Computer Engineering student (SPI 8.38) specializing in full-stack web development, with three end-to-end projects spanning React, Django REST Framework, Flask, and MySQL. Skilled in designing REST APIs, relational database schemas, and role-based authentication systems. Applies Object-Oriented Programming and Data Structures fundamentals to build maintainable, real-world applications, backed by coursework and certifications across Java, Python, and applied machine learning.
+              Computer Engineering student (Sem 4 SPI: 8.52) and Python Developer Intern at Axisray, specializing in Python backend, AI/ML, and full-stack web development with end-to-end projects spanning FastAPI, Django REST Framework, Flask, React, and MySQL. Skilled in designing REST APIs, relational database schemas, and role-based authentication systems. Applies Object-Oriented Programming and Data Structures fundamentals to build maintainable, real-world applications, backed by coursework and certifications across Java, Python, and applied machine learning.
             </p>
+          </div>
+
+          {/* Experience */}
+          <div style={{ marginBottom: '1.5rem' }}>
+            <h3 style={{ fontSize: '1.15rem', color: 'var(--accent-blue)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.6rem', fontWeight: '700' }}>
+              Experience
+            </h3>
+            <div style={{ borderLeft: '3px solid var(--accent-cyan)', paddingLeft: '0.8rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+                <strong style={{ fontSize: '1rem' }}>Python Developer Intern – Axisray</strong>
+                <span style={{ color: 'var(--accent-cyan)', fontWeight: '600', fontSize: '0.88rem' }}>Present</span>
+              </div>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: '4px', marginBottom: 0 }}>
+                Working as a Python Developer Intern at Axisray, contributing to Python development and backend application engineering.
+              </p>
+            </div>
           </div>
 
           {/* Technical Skills */}
@@ -111,8 +127,8 @@ export default function ResumeModal({ isOpen, onClose }) {
             <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.92rem', listStyle: 'none', padding: 0 }}>
               <li>• <strong>Languages:</strong> Python, Java, JavaScript, HTML, CSS</li>
               <li>• <strong>Frontend:</strong> React.js, Node.js, Express.js, Bootstrap, Tailwind CSS</li>
-              <li>• <strong>Backend:</strong> Django, Django REST Framework, Flask, JWT Authentication, REST API</li>
-              <li>• <strong>Data Science &amp; ML:</strong> Pandas, NumPy, Scikit-Learn (sklearn), Plotly, Seaborn, Streamlit</li>
+              <li>• <strong>Backend:</strong> FastAPI, Django, Django REST Framework, Flask, JWT Authentication, REST API</li>
+              <li>• <strong>Data Science &amp; ML:</strong> PyTorch, OpenCV, Pandas, NumPy, Scikit-Learn (sklearn), Plotly, Seaborn, Streamlit</li>
               <li>• <strong>Databases:</strong> MySQL, PostgreSQL, MongoDB, SQLite</li>
               <li>• <strong>Core Concepts:</strong> OOP, DS, DBMS, OS, MVC Architecture, CRUD Operations</li>
               <li>• <strong>Tools &amp; Platforms:</strong> Git, GitHub, Vercel, XAMPP, Postman</li>
@@ -126,32 +142,32 @@ export default function ResumeModal({ isOpen, onClose }) {
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div style={{ borderLeft: '3px solid var(--accent-cyan)', paddingLeft: '0.8rem' }}>
+                <strong style={{ fontSize: '1rem' }}>AgriSmart AI – AI-Powered Smart Agriculture Platform</strong>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: '3px 0' }}>
+                  Python, PyTorch, FastAPI, Machine Learning, OpenCV, React
+                </p>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                  Architected an AI-powered smart agriculture platform with EfficientNet-B0 plant disease detection via OpenCV and FastAPI REST APIs, alongside crop recommendation, irrigation, yield prediction, and weather intelligence advisory.
+                </p>
+              </div>
+
+              <div style={{ borderLeft: '3px solid var(--accent-blue)', paddingLeft: '0.8rem' }}>
                 <strong style={{ fontSize: '1rem' }}>Ahmedabad EventsHub – AI Event Management Platform</strong>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: '3px 0' }}>
                   React, Django, Django REST Framework, MySQL
                 </p>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                  Architected a full-stack AI-powered event management platform with JWT authentication, role-based dashboards, and secure REST APIs. Integrated MySQL database for bookings and real-time updates.
+                  Architected a full-stack AI-powered event management platform with JWT authentication, role-based dashboards, QR-based ticket generation, and secure REST APIs backed by MySQL.
                 </p>
               </div>
 
-              <div style={{ borderLeft: '3px solid var(--accent-blue)', paddingLeft: '0.8rem' }}>
+              <div style={{ borderLeft: '3px solid var(--accent-purple)', paddingLeft: '0.8rem' }}>
                 <strong style={{ fontSize: '1rem' }}>Online Clothing Store Management System</strong>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: '3px 0' }}>
                   Python, Flask, MySQL, HTML, CSS, Bootstrap
                 </p>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                  Built a responsive e-commerce web application with user auth, product catalog, cart, wishlist, and admin dashboard for inventory management.
-                </p>
-              </div>
-
-              <div style={{ borderLeft: '3px solid var(--accent-purple)', paddingLeft: '0.8rem' }}>
-                <strong style={{ fontSize: '1rem' }}>Bank Management System</strong>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: '3px 0' }}>
-                  Java, OOP Principles, Data Structures
-                </p>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                  Engineered modular banking application using Java and OOP concepts (Inheritance, Encapsulation, Polymorphism, Abstraction) for core banking operations.
+                  Built a responsive e-commerce web application with user authentication, product catalog, cart, wishlist, and admin dashboard for inventory and order management.
                 </p>
               </div>
             </div>
@@ -172,7 +188,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   B.E. in Computer Engineering (Semester 4)
                 </span>
                 <span style={{ color: 'var(--accent-cyan)', fontWeight: '700' }}>
-                  SPI : 8.38
+                  Sem 4 SPI : 8.52
                 </span>
               </div>
             </div>

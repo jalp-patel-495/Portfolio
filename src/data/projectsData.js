@@ -1,4 +1,17 @@
 export const projectsData = {
+  agrismart: {
+    id: "agrismart",
+    title: "AgriSmart AI – AI-Powered Smart Agriculture Platform",
+    image: "/project-agrismart.png",
+    tech: ["Python", "PyTorch", "FastAPI", "Machine Learning", "OpenCV", "React"],
+    desc: "Architected an AI-powered smart agriculture platform integrating crop disease detection, crop recommendation, irrigation prediction, and yield prediction using ML and deep learning.",
+    features: [
+      "Architected an AI-powered smart agriculture platform integrating crop disease detection, crop recommendation, irrigation prediction, and yield prediction using machine learning and deep learning models.",
+      "Developed a plant disease detection system using EfficientNet-B0, with image preprocessing through OpenCV and deep-learning inference exposed through FastAPI REST APIs.",
+      "Integrated weather intelligence and AI-based farmer advisory to combine ML predictions with real-time weather data, enabling data-driven recommendations for crop management and irrigation."
+    ],
+    github: "https://github.com/jalp-patel-495/AgriSmart-AI/"
+  },
   eventshub: {
     id: "eventshub",
     title: "Ahmedabad EventsHub – AI Event Management Platform",

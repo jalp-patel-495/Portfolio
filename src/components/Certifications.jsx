@@ -92,9 +92,9 @@ export default function Certifications() {
             </svg>
           </div>
           <h3 style={{ fontSize: '1.1rem', color: 'var(--accent-cyan)', fontWeight: '700' }}>Academic Excellence</h3>
-          <p style={{ fontSize: '1.3rem', fontWeight: '800', color: 'var(--text-primary)', margin: '0.2rem 0' }}>8.38 SPI</p>
+          <p style={{ fontSize: '1.3rem', fontWeight: '800', color: 'var(--text-primary)', margin: '0.2rem 0' }}>8.52 SPI (Sem 4)</p>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-            Top Academic Performer in B.E. Computer Engineering at Lok Jagruti Kendra (LJK) University.
+            Top Academic Performer in Semester 4 of B.E. Computer Engineering at Lok Jagruti Kendra (LJK) University.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export default function Certifications() {
             </svg>
           </div>
           <h3 style={{ fontSize: '1.1rem', color: 'var(--accent-blue)', fontWeight: '700' }}>GitHub Portfolio</h3>
-          <p style={{ fontSize: '1.3rem', fontWeight: '800', color: 'var(--text-primary)', margin: '0.2rem 0' }}>6+ Projects</p>
+          <p style={{ fontSize: '1.3rem', fontWeight: '800', color: 'var(--text-primary)', margin: '0.2rem 0' }}>7+ Projects</p>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
             Open-source repositories in React.js, Django, Java, and Python @jalp-patel-495
           </p>

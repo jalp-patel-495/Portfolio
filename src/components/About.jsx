@@ -9,10 +9,10 @@ export default function About() {
         <div className="about-text">
           <div className="about-intro-badge">
             <span className="about-pulse-dot"></span>
-            Software Development Intern & Student
+            Python Developer Intern @ Axisray & Student
           </div>
           <p>
-            I am a passionate <strong>Computer Engineering student</strong> and <strong>Software Developer</strong> with hands-on experience in full-stack web engineering, backend architecture, and relational database systems.
+            I am a passionate <strong>Computer Engineering student</strong> and <strong>Python Developer Intern</strong> at <strong>Axisray</strong>, with hands-on experience in Python backend engineering, full-stack web development, and relational database systems.
           </p>
           <p>
             Proficient in <strong>Java, Python, React.js, Django, Flask, and MySQL</strong>, I love building scalable applications, designing RESTful APIs, and implementing clean Object-Oriented software architectures with robust Data Structures.
@@ -27,12 +27,12 @@ export default function About() {
               <span className="quick-info-val">Ahmedabad, India</span>
             </div>
             <div className="quick-info-item">
-              <span className="quick-info-label">💼 Status:</span>
-              <span className="quick-info-val">Available for Internships</span>
+              <span className="quick-info-label">💼 Current Role:</span>
+              <span className="quick-info-val">Python Developer Intern @ Axisray</span>
             </div>
             <div className="quick-info-item">
               <span className="quick-info-label">🚀 Focus:</span>
-              <span className="quick-info-val">Full-Stack & System Design</span>
+              <span className="quick-info-val">Software Developer & Backend Developer</span>
             </div>
           </div>
 
@@ -84,7 +84,7 @@ export default function About() {
               >
                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
               </svg>
-              <span>Current SPI: 8.38 / 10</span>
+              <span>Sem 4 SPI: 8.52 / 10</span>
             </div>
 
             {/* University & Degree Heading */}
@@ -95,14 +95,14 @@ export default function About() {
 
             {/* Description Text */}
             <p className="about-showcase-desc">
-              Dedicated Computer Engineering student with a passion for software design, backend infrastructure, relational databases, and machine learning systems.
+              Dedicated Computer Engineering student and Python Developer Intern at Axisray with a passion for Python backend infrastructure, relational databases, and machine learning systems.
             </p>
 
             {/* 2x2 Highlights Grid */}
             <div className="about-metrics-grid">
               <div className="about-metric-card">
-                <div className="about-metric-val">8.38 / 10</div>
-                <div className="about-metric-label">Current SPI</div>
+                <div className="about-metric-val">8.52 / 10</div>
+                <div className="about-metric-label">Sem 4 SPI</div>
               </div>
 
               <div className="about-metric-card">
@@ -111,7 +111,7 @@ export default function About() {
               </div>
 
               <div className="about-metric-card">
-                <div className="about-metric-val">6 Full-Stack & Core</div>
+                <div className="about-metric-val">7 Full-Stack & AI</div>
                 <div className="about-metric-label">Featured Projects</div>
               </div>
 

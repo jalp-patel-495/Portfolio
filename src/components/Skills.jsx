@@ -35,7 +35,7 @@ export default function Skills() {
           <path d="M21 19c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
         </svg>
       ),
-      skills: ['Django', 'Django REST Framework', 'Flask', 'MySQL', 'PostgreSQL', 'MongoDB', 'SQLite']
+      skills: ['FastAPI', 'Django', 'Django REST Framework', 'Flask', 'MySQL', 'PostgreSQL', 'MongoDB', 'SQLite']
     },
     {
       title: 'Data & Machine Learning',
@@ -47,7 +47,7 @@ export default function Skills() {
           <line x1="6" y1="20" x2="6" y2="14"></line>
         </svg>
       ),
-      skills: ['Data Analytics', 'Pandas', 'NumPy', 'Plotly', 'Seaborn', 'Scikit-Learn (sklearn)', 'Streamlit']
+      skills: ['PyTorch', 'OpenCV', 'Machine Learning', 'Data Analytics', 'Pandas', 'NumPy', 'Plotly', 'Seaborn', 'Scikit-Learn (sklearn)', 'Streamlit']
     },
     {
       title: 'Core CS Concepts',

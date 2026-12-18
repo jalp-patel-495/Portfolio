@@ -14,24 +14,28 @@ export default function Hero({ onOpenResume }) {
 
           {/* Main Title */}
           <h1 className="hero-main-title">
-            Computer Engineering Student & <span className="hero-gradient-text">Software Developer</span>
+            Computer Engineering Student & <span className="hero-gradient-text">Python Developer Intern</span>
           </h1>
 
-          {/* Location & University / SPI Meta Tags */}
+          {/* Location, University / SPI & Role Meta Tags */}
           <div className="hero-meta-row">
+            <div className="hero-meta-pill">
+              <span className="hero-meta-icon">💼</span>
+              <span>Python Developer Intern @ Axisray</span>
+            </div>
             <div className="hero-meta-pill">
               <span className="hero-meta-icon">📍</span>
               <span>Ahmedabad, India</span>
             </div>
             <div className="hero-meta-pill">
               <span className="hero-meta-icon">🎓</span>
-              <span>LJ University (SPI: 8.38 / 10)</span>
+              <span>LJ University (Sem 4 SPI: 8.52 / 10)</span>
             </div>
           </div>
 
           {/* Description */}
           <p className="hero-description">
-            Computer Engineering student and aspiring Software Developer with hands-on experience building full-stack web applications using Java, Python, React.js, Django, and MySQL. Skilled in database design, REST API development, JWT authentication, and applying data structures to real-world scalable systems.
+            Computer Engineering student and Python Developer Intern at Axisray with hands-on experience building backend and full-stack web applications using Python, Django, Flask, React.js, Java, and MySQL. Skilled in database design, REST API development, JWT authentication, and applying data structures to real-world scalable systems.
           </p>
 
           {/* Buttons Row */}
@@ -94,7 +98,7 @@ export default function Hero({ onOpenResume }) {
             <div className="hero-profile-overlay">
               <div className="profile-status-line">
                 <span className="profile-status-dot"></span>
-                <span>Available for Internships & Roles</span>
+                <span>Python Developer Intern @ Axisray</span>
               </div>
               <div className="profile-name">Jalp Patel</div>
               <div className="profile-sub">Computer Engineering @ LJ University</div>

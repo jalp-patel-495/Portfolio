@@ -4,11 +4,11 @@
 
 DEVELOPER DETAILS:
 - Name: Jalp Patel
-- Title: Software Development Intern | Computer Engineering Student
+- Title: Python Developer Intern @ Axisray | Computer Engineering Student
 - Location: Ahmedabad, India
 - Phone: +91 9099844583
 - Email: jalppatel1580@gmail.com
-- Education: Bachelor of Engineering in Computer Engineering (Semester 4, 2024 - Present)
+- Education: Bachelor of Engineering in Computer Engineering (Semester 4, 2024 - Present, Sem 4 SPI: 8.52)
 - University: Lok Jagruti Kendra (LJK) University, Ahmedabad, India
 - GitHub Profile: https://github.com/jalp-patel-495
 - LinkedIn Profile: https://www.linkedin.com/in/jalp-patel-8572b8339/
@@ -16,7 +16,8 @@ DEVELOPER DETAILS:
 TECHNICAL SKILLS:
 - Languages: Java, Python, JavaScript, HTML5, CSS3
 - Frontend Frameworks: React.js, Bootstrap, Tailwind CSS
-- Backend Frameworks: Django, Django REST Framework, Flask
+- Backend Frameworks: FastAPI, Django, Django REST Framework, Flask
+- AI / ML: PyTorch, OpenCV, Scikit-Learn, Pandas, NumPy
 - Databases: MySQL, PostgreSQL, MongoDB, SQLite
 - Core Concepts: Data Structures (DS), OOP, DBMS, Operating Systems, REST APIs
 - Tools & Platforms: Git, GitHub, VS Code, Vercel
@@ -24,6 +25,11 @@ TECHNICAL SKILLS:
 ================================================================================
                                FEATURED PROJECTS
 ================================================================================
+
+0. AGRISMART AI – AI-POWERED SMART AGRICULTURE PLATFORM
+   - Tech Stack: Python, PyTorch, FastAPI, Machine Learning, OpenCV, React
+   - Description: Architected an AI-powered smart agriculture platform integrating crop disease detection, crop recommendation, irrigation prediction, and yield prediction using ML and deep learning models.
+   - GitHub Repository: https://github.com/jalp-patel-495/AgriSmart-AI/
 
 1. AHMEDABAD EVENTSHUB – AI EVENT MANAGEMENT PLATFORM
    - Tech Stack: React.js, Django, Django REST Framework, MySQL, JWT Auth
