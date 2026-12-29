@@ -145,7 +145,11 @@ export default function Hero({ onOpenResume, introActive = false }) {
         >
           <div className="hero-profile-card">
             {/* Profile Image */}
-            <img src="/profile.jpg" alt="Jalp Patel" className="hero-profile-img" />
+            <img
+              src="/profile.jpg"
+              alt="Jalp Patel — Computer Engineering Student at LJ University, Ahmedabad"
+              className="hero-profile-img"
+            />
 
             {/* Bottom Inner Card Overlay */}
             <div className="hero-profile-overlay">
