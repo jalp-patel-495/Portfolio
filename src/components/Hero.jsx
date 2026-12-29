@@ -14,7 +14,7 @@ export default function Hero({ onOpenResume }) {
 
           {/* Main Title */}
           <h1 className="hero-main-title">
-            Computer Engineering Student & <span className="hero-gradient-text">Python Developer Intern</span>
+            Jalp Patel — Computer Engineering Student & <span className="hero-gradient-text">Python Developer Intern</span>
           </h1>
 
           {/* Location, University / SPI & Role Meta Tags */}
