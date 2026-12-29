@@ -51,6 +51,25 @@ export default function ProjectModal({ activeProjectId, onClose }) {
               &times;
             </span>
             <h3 className="modal-title">{project.title}</h3>
+            <div
+              style={{
+                width: '100%',
+                aspectRatio: '16 / 9',
+                borderRadius: '12px',
+                overflow: 'hidden',
+                border: '1px solid var(--border-color)',
+                marginBottom: '1.25rem',
+                background: 'var(--bg-secondary)'
+              }}
+            >
+              <img
+                src={project.image}
+                alt={`${project.title} Preview`}
+                width="1600"
+                height="900"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
             <div className="modal-tech">
               {project.tech.map((t, idx) => (
                 <span key={idx} className="tech-tag">

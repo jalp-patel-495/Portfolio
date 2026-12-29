@@ -2,7 +2,7 @@ export const projectsData = {
   agrismart: {
     id: "agrismart",
     title: "AgriSmart AI – AI-Powered Smart Agriculture Platform",
-    image: "/project-agrismart.png",
+    image: "/project-agrismart.webp",
     tech: ["Python", "PyTorch", "FastAPI", "Machine Learning", "OpenCV", "React"],
     desc: "Architected an AI-powered smart agriculture platform integrating crop disease detection, crop recommendation, irrigation prediction, and yield prediction using ML and deep learning.",
     features: [
@@ -10,12 +10,13 @@ export const projectsData = {
       "Developed a plant disease detection system using EfficientNet-B0, with image preprocessing through OpenCV and deep-learning inference exposed through FastAPI REST APIs.",
       "Integrated weather intelligence and AI-based farmer advisory to combine ML predictions with real-time weather data, enabling data-driven recommendations for crop management and irrigation."
     ],
-    github: "https://github.com/jalp-patel-495/AgriSmart-AI/"
+    github: "https://github.com/jalp-patel-495/AgriSmart-AI/",
+    demo: "https://agrismart-ai2026.vercel.app/"
   },
   eventshub: {
     id: "eventshub",
     title: "Ahmedabad EventsHub – AI Event Management Platform",
-    image: "/project-eventshub.png",
+    image: "/project-eventshub.webp",
     tech: ["React.js", "Django", "Django REST Framework", "MySQL", "JWT Auth"],
     desc: "Architected a full-stack AI-powered event management platform with JWT authentication, role-based dashboards, and secure REST APIs.",
     features: [
@@ -23,12 +24,12 @@ export const projectsData = {
       "Developed features for event discovery, ticket booking, QR-based ticket generation, organizer management, and real-time event updates.",
       "Integrated MySQL database with Django REST Framework to manage users, events, bookings, payments, and administrative workflows efficiently."
     ],
-    github: "https://github.com/jalp-patel-495/EventHub"
+    github: "https://github.com/jalp-patel-495/EventsHub"
   },
   clothing: {
     id: "clothing",
     title: "Online Clothing Store Management System",
-    image: "/project-clothing.png",
+    image: "/project-clothing.webp",
     tech: ["Python", "Flask", "MySQL", "HTML", "CSS", "Bootstrap"],
     desc: "Built a responsive e-commerce web application with user authentication, product catalog, shopping cart, wishlist, and order management.",
     features: [
@@ -41,7 +42,7 @@ export const projectsData = {
   bank: {
     id: "bank",
     title: "Bank Management System",
-    image: "/project-bank.png",
+    image: "/project-bank.webp",
     tech: ["Java", "OOP Principles", "Data Structures"],
     desc: "Engineered a modular banking application using Java and OOP concepts, including Inheritance, Encapsulation, Polymorphism, and Abstraction.",
     features: [
@@ -54,7 +55,7 @@ export const projectsData = {
   theater: {
     id: "theater",
     title: "Theater Management System",
-    image: "/project-theater.png",
+    image: "/project-theater.webp",
     tech: ["Java", "OOP Principles", "Software Design"],
     desc: "Developed a Java-based theater management application using object-oriented design principles and a modular architecture.",
     features: [
@@ -67,7 +68,7 @@ export const projectsData = {
   pharmacy: {
     id: "pharmacy",
     title: "Pharmacy Management System",
-    image: "/project-pharmacy.png",
+    image: "/project-pharmacy.webp",
     tech: ["Java", "File I/O", "CRUD Operations", "Algorithms"],
     desc: "A software solution automating medical stock inventory, sales receipts, and distributor ledgers.",
     features: [
@@ -80,7 +81,7 @@ export const projectsData = {
   guessing: {
     id: "guessing",
     title: "Number Guessing Game",
-    image: "/project-guessing.png",
+    image: "/project-guessing.webp",
     tech: ["Python", "Algorithms", "Randomization"],
     desc: "An interactive CLI game showcasing Python scripts, random generators, logic checks, and variable constraints.",
     features: [

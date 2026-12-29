@@ -35,9 +35,10 @@ export default function PlexusBackground() {
 
     const trailParticles = [];
     const colors = [
-      'rgba(255, 255, 255, ', // Highlight White
-      'rgba(229, 231, 235, ', // Accent Silver
-      'rgba(192, 192, 192, '  // Primary Silver
+      'rgba(229, 231, 235, ', // Bright Silver (#E5E7EB)
+      'rgba(192, 192, 192, ', // Silver (#C0C0C0)
+      'rgba(198, 169, 108, ', // Champagne Gold (#C6A96C)
+      'rgba(124, 155, 191, '  // Cool Blue (#7C9BBF)
     ];
 
     const handleMouseMove = (e) => {
@@ -164,7 +165,7 @@ export default function PlexusBackground() {
           if (alpha > 0.01) {
             ctx.strokeStyle = isLight
               ? `rgba(39, 39, 42, ${Math.min(0.3, alpha)})`
-              : `rgba(229, 231, 235, ${Math.min(0.42, alpha)})`;
+              : `rgba(198, 169, 108, ${Math.min(0.32, alpha)})`;
             ctx.lineWidth = 1.0;
             ctx.beginPath();
             ctx.moveTo(mouseX, mouseY);
@@ -175,13 +176,21 @@ export default function PlexusBackground() {
       });
 
       // Draw node circles
-      projected.forEach((p) => {
+      projected.forEach((p, idx) => {
         const radius = Math.max(1, p.scale * 2.2);
         const rawAlpha = (400 - p.z) / 500;
         const alpha = Math.max(0.12, Math.min(0.6, rawAlpha));
 
         ctx.save();
-        ctx.fillStyle = isLight ? `rgba(63, 63, 70, ${alpha * 0.55})` : `rgba(229, 231, 235, ${alpha * 0.7})`;
+        if (isLight) {
+          ctx.fillStyle = `rgba(63, 63, 70, ${alpha * 0.55})`;
+        } else if (idx % 12 === 0) {
+          ctx.fillStyle = `rgba(198, 169, 108, ${alpha * 0.65})`;
+        } else if (idx % 17 === 0) {
+          ctx.fillStyle = `rgba(124, 155, 191, ${alpha * 0.65})`;
+        } else {
+          ctx.fillStyle = `rgba(229, 231, 235, ${alpha * 0.65})`;
+        }
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
         ctx.fill();
