@@ -1,6 +1,12 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Skills() {
+  const sectionRef = useRef(null);
+
   const skillCategories = [
     {
       title: 'Languages',
@@ -80,9 +86,106 @@ export default function Skills() {
     }
   ];
 
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.from('.skills-title, .skills-subtitle', {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.skills-title',
+            start: 'top 86%',
+            once: true
+          }
+        });
+
+        gsap.from('.skill-category-card', {
+          y: 32,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.skills-grid-pills',
+            start: 'top 82%',
+            once: true
+          }
+        });
+
+        const cards = gsap.utils.toArray('.skill-category-card');
+        cards.forEach((card) => {
+          const icon = card.querySelector('.skill-card-icon');
+          const progress = card.querySelector('.skill-progress-fill');
+          const pills = card.querySelectorAll('.skill-pill-tag');
+
+          if (icon) {
+            gsap.from(icon, {
+              scale: 0.65,
+              rotate: -12,
+              opacity: 0,
+              duration: 0.55,
+              ease: 'back.out(1.7)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 84%',
+                once: true
+              }
+            });
+          }
+
+          if (progress) {
+            gsap.fromTo(
+              progress,
+              { scaleX: 0 },
+              {
+                scaleX: 1,
+                duration: 0.85,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: card,
+                  start: 'top 84%',
+                  once: true
+                }
+              }
+            );
+          }
+
+          if (pills.length) {
+            gsap.from(pills, {
+              y: 12,
+              scale: 0.92,
+              opacity: 0,
+              duration: 0.4,
+              stagger: 0.04,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 82%',
+                once: true
+              }
+            });
+          }
+        });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section id="skills">
-      <h2 className="section-title">Skills & Technical Expertise</h2>
+    <section id="skills" ref={sectionRef}>
+      <h2 className="section-title skills-title">Skills & Technical Expertise</h2>
       <p className="skills-subtitle">
         Passionate about crafting clean code, robust backend architectures, and modern web interfaces — here is my technical toolkit.
       </p>
@@ -96,6 +199,9 @@ export default function Skills() {
                 <h3>{cat.title}</h3>
                 <span>{cat.subtitle}</span>
               </div>
+            </div>
+            <div className="skill-progress-track" aria-hidden="true">
+              <div className="skill-progress-fill" />
             </div>
             <div className="skill-pills-wrapper">
               {cat.skills.map((skill, sIdx) => (

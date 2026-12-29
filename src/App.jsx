@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import LaptopIntro from './components/LaptopIntro';
 import PlexusBackground from './components/PlexusBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Education from './components/Education';
 import Projects from './components/Projects';
 import ProjectModal from './components/ProjectModal';
 import ResumePage from './components/ResumePage';
@@ -11,6 +15,9 @@ import Skills from './components/Skills';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import BackToTop from './components/BackToTop';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -26,11 +33,6 @@ export default function App() {
     const isResumeRoute =
       window.location.pathname === '/resume' || window.location.hash === '#/resume';
     if (isResumeRoute) return false;
-    try {
-      if (sessionStorage.getItem('portfolio-intro-seen') === 'true') return false;
-    } catch {
-      return false;
-    }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return false;
     }
@@ -48,8 +50,6 @@ export default function App() {
   };
 
   // Sync URL Path changes (popstate)
-
-  // Sync URL Path changes (popstate)
   useEffect(() => {
     const handlePopState = () => {
       if (window.location.pathname === '/resume' || window.location.hash === '#/resume') {
@@ -61,6 +61,20 @@ export default function App() {
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Always start from top of Home page on refresh (ignore browser scroll restoration & section hashes)
+  useEffect(() => {
+    if (currentPath !== 'home') return;
+
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash && window.location.hash !== '#/resume') {
+      window.history.replaceState(null, '', window.location.pathname || '/');
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    setActiveSection('home');
   }, []);
 
   const navigateToResume = () => {
@@ -85,61 +99,83 @@ export default function App() {
       sections.forEach((section) => {
         const sectionTop = section.offsetTop;
         if (window.scrollY >= sectionTop - 160) {
-          current = section.getAttribute('id');
+          current = section.getAttribute('id') || current;
         }
       });
       setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [currentPath]);
 
-  // Step-by-Step Scroll Reveal across ALL sections
+  // Global Scroll Progress & Parallax Background Effects
   useEffect(() => {
     if (currentPath === 'resume') return;
 
-    const selector =
-      '.section-title, .hero-text, .hero-profile-card, .about-text, .about-card, .about-showcase-card, .project-card, .skill-category-card, .cert-card, .contact-info, .contact-form-card';
-    const revealElements = document.querySelectorAll(selector);
+    const mm = gsap.matchMedia();
 
-    revealElements.forEach((el) => el.classList.add('scroll-reveal'));
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const parentGrid = entry.target.parentElement;
-              const siblings = parentGrid
-                ? Array.from(parentGrid.children).filter((child) =>
-                    child.classList.contains('scroll-reveal')
-                  )
-                : [];
-              const index = siblings.indexOf(entry.target);
-              const delay = index >= 0 ? index * 100 : 0;
-
-              setTimeout(() => {
-                entry.target.classList.add('visible');
-              }, delay);
-
-              observer.unobserve(entry.target);
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.scroll-progress-bar',
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.2
             }
-          });
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
-      );
+          }
+        );
 
-      revealElements.forEach((el) => observer.observe(el));
-      return () => observer.disconnect();
-    } else {
-      revealElements.forEach((el) => el.classList.add('visible'));
-    }
+        gsap.to('.bg-glow-1', {
+          yPercent: 25,
+          xPercent: 8,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1
+          }
+        });
+
+        gsap.to('.bg-glow-2', {
+          yPercent: -25,
+          xPercent: -8,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1
+          }
+        });
+      });
+
+      ScrollTrigger.refresh();
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, [currentPath]);
 
-  // Interactive 3D Card Tilt Effect
+  // Interactive 3D Card Tilt Effect (desktop hover devices only, respecting reduced motion)
   useEffect(() => {
     if (currentPath === 'resume') return;
+
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHover =
+      window.matchMedia && window.matchMedia('(hover: hover)').matches;
+
+    if (prefersReduced || !canHover) return;
 
     const tiltElements = document.querySelectorAll(
       '.project-card, .skill-category-card, .about-card, .about-showcase-card, .cert-card, .hero-profile-card'
@@ -153,22 +189,21 @@ export default function App() {
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
 
-      const rotateX = ((centerY - y) / centerY) * 12;
-      const rotateY = ((x - centerX) / centerX) * 12;
+      const rotateX = ((centerY - y) / centerY) * 8;
+      const rotateY = ((x - centerX) / centerX) * 8;
 
       elem.style.setProperty('--mouse-x', `${x}px`);
       elem.style.setProperty('--mouse-y', `${y}px`);
 
       elem.style.transition =
-        'transform 0.1s ease, border-color 0.3s ease, box-shadow 0.3s ease';
-      elem.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        'transform 0.12s ease, border-color 0.3s ease, box-shadow 0.3s ease';
+      elem.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
     };
 
     const handleMouseLeave = (elem) => {
       elem.style.transition =
-        'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease';
-      elem.style.transform =
-        'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        'transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease';
+      elem.style.transform = '';
     };
 
     const listeners = [];
@@ -192,32 +227,49 @@ export default function App() {
   }, [currentPath]);
 
   if (currentPath === 'resume') {
-    return <ResumePage onBack={navigateToHome} />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <ResumePage onBack={navigateToHome} />
+      </MotionConfig>
+    );
   }
 
   return (
-    <div className="app-container">
-      {showIntro && <LaptopIntro onFinish={() => setShowIntro(false)} />}
-      <PlexusBackground />
-      <Navbar
-        activeSection={activeSection}
-        onOpenResume={navigateToResume}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
-      <main>
-        <Hero onOpenResume={navigateToResume} />
-        <About />
-        <Projects onOpenModal={(id) => setActiveModalId(id)} />
-        <Skills />
-        <Certifications />
-        <Contact />
-      </main>
-      <Footer />
-      <ProjectModal
-        activeProjectId={activeModalId}
-        onClose={() => setActiveModalId(null)}
-      />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="app-container">
+        {showIntro && (
+          <LaptopIntro
+            onFinish={() => {
+              window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+              setActiveSection('home');
+              setShowIntro(false);
+            }}
+          />
+        )}
+        <div className="scroll-progress-bar" aria-hidden="true" />
+        <PlexusBackground />
+        <Navbar
+          activeSection={activeSection}
+          onOpenResume={navigateToResume}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+        <main>
+          <Hero onOpenResume={navigateToResume} introActive={showIntro} />
+          <About />
+          <Education />
+          <Projects onOpenModal={(id) => setActiveModalId(id)} />
+          <Skills />
+          <Certifications />
+          <Contact />
+        </main>
+        <Footer />
+        <BackToTop />
+        <ProjectModal
+          activeProjectId={activeModalId}
+          onClose={() => setActiveModalId(null)}
+        />
+      </div>
+    </MotionConfig>
   );
 }

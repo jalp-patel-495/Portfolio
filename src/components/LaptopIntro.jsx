@@ -1,6 +1,5 @@
 import React, { useEffect, useCallback, useRef } from 'react';
 
-const INTRO_STORAGE_KEY = 'portfolio-intro-seen';
 const INTRO_DURATION_MS = 3850;
 
 export default function LaptopIntro({ onFinish }) {
@@ -9,26 +8,13 @@ export default function LaptopIntro({ onFinish }) {
   const completeIntro = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
-    try {
-      sessionStorage.setItem(INTRO_STORAGE_KEY, 'true');
-    } catch {
-      // Ignore storage errors in restricted browsing modes
-    }
     if (onFinish) onFinish();
   }, [onFinish]);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    // Mark session seen once mounted (delayed slightly to avoid React StrictMode double-mount false-skip)
-    const seenTimer = setTimeout(() => {
-      try {
-        sessionStorage.setItem(INTRO_STORAGE_KEY, 'true');
-      } catch {
-        // Ignore storage errors
-      }
-    }, 100);
 
     // Fallback timer guarantees intro always transitions even if animation events are skipped
     const finishTimer = setTimeout(completeIntro, INTRO_DURATION_MS);
@@ -43,7 +29,6 @@ export default function LaptopIntro({ onFinish }) {
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      clearTimeout(seenTimer);
       clearTimeout(finishTimer);
       window.removeEventListener('keydown', handleKeyDown);
     };

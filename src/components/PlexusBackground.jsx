@@ -35,9 +35,9 @@ export default function PlexusBackground() {
 
     const trailParticles = [];
     const colors = [
-      'rgba(0, 242, 254, ',  // Neon Cyan
-      'rgba(79, 172, 254, ',  // Electric Blue
-      'rgba(127, 90, 240, '   // Cyber Purple
+      'rgba(255, 255, 255, ', // Highlight White
+      'rgba(229, 231, 235, ', // Accent Silver
+      'rgba(192, 192, 192, '  // Primary Silver
     ];
 
     const handleMouseMove = (e) => {
@@ -138,12 +138,12 @@ export default function PlexusBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < 160) {
-            const rawAlpha = (1 - dist / 160) * (isLight ? 0.25 : 0.45) * Math.min(p1.scale, p2.scale);
-            const alpha = Math.max(0, Math.min(0.65, rawAlpha));
+            const rawAlpha = (1 - dist / 160) * (isLight ? 0.14 : 0.22) * Math.min(p1.scale, p2.scale);
+            const alpha = Math.max(0, Math.min(0.32, rawAlpha));
 
             if (alpha > 0.01) {
-              ctx.strokeStyle = isLight ? `rgba(94, 59, 238, ${alpha})` : `rgba(0, 242, 254, ${alpha})`;
-              ctx.lineWidth = Math.max(0.4, 1.2 * Math.min(p1.scale, p2.scale));
+              ctx.strokeStyle = isLight ? `rgba(39, 39, 42, ${alpha})` : `rgba(192, 192, 192, ${alpha})`;
+              ctx.lineWidth = Math.max(0.4, 1.0 * Math.min(p1.scale, p2.scale));
               ctx.beginPath();
               ctx.moveTo(p1.x, p1.y);
               ctx.lineTo(p2.x, p2.y);
@@ -160,12 +160,12 @@ export default function PlexusBackground() {
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         if (dist < 180) {
-          const alpha = (1 - dist / 180) * (isLight ? 0.35 : 0.55) * p.scale;
+          const alpha = (1 - dist / 180) * (isLight ? 0.2 : 0.34) * p.scale;
           if (alpha > 0.01) {
             ctx.strokeStyle = isLight
-              ? `rgba(94, 59, 238, ${Math.min(0.5, alpha)})`
-              : `rgba(79, 172, 254, ${Math.min(0.7, alpha)})`;
-            ctx.lineWidth = 1.2;
+              ? `rgba(39, 39, 42, ${Math.min(0.3, alpha)})`
+              : `rgba(229, 231, 235, ${Math.min(0.42, alpha)})`;
+            ctx.lineWidth = 1.0;
             ctx.beginPath();
             ctx.moveTo(mouseX, mouseY);
             ctx.lineTo(p.x, p.y);
@@ -176,14 +176,12 @@ export default function PlexusBackground() {
 
       // Draw node circles
       projected.forEach((p) => {
-        const radius = Math.max(1, p.scale * 2.5);
+        const radius = Math.max(1, p.scale * 2.2);
         const rawAlpha = (400 - p.z) / 500;
-        const alpha = Math.max(0.15, Math.min(0.85, rawAlpha));
+        const alpha = Math.max(0.12, Math.min(0.6, rawAlpha));
 
         ctx.save();
-        ctx.fillStyle = isLight ? `rgba(94, 59, 238, ${alpha * 0.7})` : `rgba(79, 172, 254, ${alpha})`;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = isLight ? 'rgba(94, 59, 238, 0.3)' : 'rgba(0, 242, 254, 0.6)';
+        ctx.fillStyle = isLight ? `rgba(63, 63, 70, ${alpha * 0.55})` : `rgba(229, 231, 235, ${alpha * 0.7})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
         ctx.fill();
@@ -195,8 +193,8 @@ export default function PlexusBackground() {
         const p = trailParticles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.alpha -= 0.018;
-        p.size *= 0.95;
+        p.alpha -= 0.022;
+        p.size *= 0.94;
 
         if (p.alpha <= 0 || p.size <= 0.5) {
           trailParticles.splice(i, 1);
@@ -204,16 +202,21 @@ export default function PlexusBackground() {
         }
 
         ctx.save();
-        ctx.fillStyle = `${p.color}${Math.max(0, p.alpha)})`;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = 'rgba(0, 242, 254, 0.5)';
+        ctx.fillStyle = isLight
+          ? `rgba(63, 63, 70, ${Math.max(0, p.alpha * 0.45)})`
+          : `${p.color}${Math.max(0, p.alpha * 0.55)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      animationFrameId = requestAnimationFrame(animate);
+      const prefersReduced =
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
     };
 
     animate();

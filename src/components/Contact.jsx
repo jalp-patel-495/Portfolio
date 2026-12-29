@@ -1,6 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Contact() {
+  const sectionRef = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -9,6 +14,86 @@ export default function Contact() {
 
   const [status, setStatus] = useState({ msg: '', type: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.from('.contact-title', {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.contact-title',
+            start: 'top 86%',
+            once: true
+          }
+        });
+
+        gsap.from('.contact-intro', {
+          x: -28,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.contact-info',
+            start: 'top 84%',
+            once: true
+          }
+        });
+
+        gsap.from('.contact-item', {
+          x: -28,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.contact-details',
+            start: 'top 85%',
+            once: true
+          }
+        });
+
+        gsap.from('.social-badge', {
+          y: 16,
+          scale: 0.9,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.1,
+          ease: 'back.out(1.6)',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.social-links',
+            start: 'top 88%',
+            once: true
+          }
+        });
+
+        gsap.from('.contact-form-card', {
+          y: 34,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.contact-form-card',
+            start: 'top 84%',
+            once: true
+          }
+        });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
@@ -76,8 +161,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact">
-      <h2 className="section-title">Get In Touch</h2>
+    <section id="contact" ref={sectionRef}>
+      <h2 className="section-title contact-title">Get In Touch</h2>
       <div className="contact-container">
         <div className="contact-info">
           <div className="contact-intro">
