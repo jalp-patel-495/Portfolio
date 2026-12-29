@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LaptopIntro from './components/LaptopIntro';
 import PlexusBackground from './components/PlexusBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -20,6 +21,21 @@ export default function App() {
       ? 'resume'
       : 'home'
   );
+  const [showIntro, setShowIntro] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const isResumeRoute =
+      window.location.pathname === '/resume' || window.location.hash === '#/resume';
+    if (isResumeRoute) return false;
+    try {
+      if (sessionStorage.getItem('portfolio-intro-seen') === 'true') return false;
+    } catch {
+      return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return false;
+    }
+    return true;
+  });
 
   // Sync theme with DOM and localStorage
   useEffect(() => {
@@ -181,6 +197,7 @@ export default function App() {
 
   return (
     <div className="app-container">
+      {showIntro && <LaptopIntro onFinish={() => setShowIntro(false)} />}
       <PlexusBackground />
       <Navbar
         activeSection={activeSection}
