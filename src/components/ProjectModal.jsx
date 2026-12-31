@@ -47,9 +47,14 @@ export default function ProjectModal({ activeProjectId, onClose }) {
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="modal-close" onClick={onClose}>
+            <button
+              type="button"
+              className="modal-close"
+              onClick={onClose}
+              aria-label="Close project details"
+            >
               &times;
-            </span>
+            </button>
             <h3 className="modal-title">{project.title}</h3>
             <div
               style={{

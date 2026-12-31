@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import LaptopIntro from './components/LaptopIntro';
 import PlexusBackground from './components/PlexusBackground';
 import Navbar from './components/Navbar';
@@ -17,12 +15,10 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [activeModalId, setActiveModalId] = useState(null);
-  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme-mode') || 'light');
   const [currentPath, setCurrentPath] = useState(
     window.location.pathname === '/resume' || window.location.hash === '#/resume'
       ? 'resume'
@@ -39,10 +35,17 @@ export default function App() {
     return true;
   });
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001
+  });
+
   // Sync theme with DOM and localStorage
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
+    localStorage.setItem('portfolio-theme-mode', theme);
   }, [theme]);
 
   const toggleTheme = () => {
@@ -63,7 +66,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Always start from top of Home page on refresh (ignore browser scroll restoration & section hashes)
+  // Always start from top of Home page on refresh
   useEffect(() => {
     if (currentPath !== 'home') return;
 
@@ -110,122 +113,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [currentPath]);
 
-  // Global Scroll Progress & Parallax Background Effects
-  useEffect(() => {
-    if (currentPath === 'resume') return;
-
-    const mm = gsap.matchMedia();
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          '.scroll-progress-bar',
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: document.documentElement,
-              start: 'top top',
-              end: 'bottom bottom',
-              scrub: 0.2
-            }
-          }
-        );
-
-        gsap.to('.bg-glow-1', {
-          yPercent: 25,
-          xPercent: 8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 1
-          }
-        });
-
-        gsap.to('.bg-glow-2', {
-          yPercent: -25,
-          xPercent: -8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 1
-          }
-        });
-      });
-
-      ScrollTrigger.refresh();
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, [currentPath]);
-
-  // Interactive 3D Card Tilt Effect (desktop hover devices only, respecting reduced motion)
-  useEffect(() => {
-    if (currentPath === 'resume') return;
-
-    const prefersReduced =
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const canHover =
-      window.matchMedia && window.matchMedia('(hover: hover)').matches;
-
-    if (prefersReduced || !canHover) return;
-
-    const tiltElements = document.querySelectorAll(
-      '.project-card, .skill-category-card, .about-card, .about-showcase-card, .cert-card, .hero-profile-card'
-    );
-
-    const handleMouseMove = (e, elem) => {
-      const rect = elem.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((centerY - y) / centerY) * 8;
-      const rotateY = ((x - centerX) / centerX) * 8;
-
-      elem.style.setProperty('--mouse-x', `${x}px`);
-      elem.style.setProperty('--mouse-y', `${y}px`);
-
-      elem.style.transition =
-        'transform 0.12s ease, border-color 0.3s ease, box-shadow 0.3s ease';
-      elem.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
-    };
-
-    const handleMouseLeave = (elem) => {
-      elem.style.transition =
-        'transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease';
-      elem.style.transform = '';
-    };
-
-    const listeners = [];
-
-    tiltElements.forEach((elem) => {
-      const onMove = (e) => handleMouseMove(e, elem);
-      const onLeave = () => handleMouseLeave(elem);
-
-      elem.addEventListener('mousemove', onMove);
-      elem.addEventListener('mouseleave', onLeave);
-
-      listeners.push({ elem, onMove, onLeave });
-    });
-
-    return () => {
-      listeners.forEach(({ elem, onMove, onLeave }) => {
-        elem.removeEventListener('mousemove', onMove);
-        elem.removeEventListener('mouseleave', onLeave);
-      });
-    };
-  }, [currentPath]);
-
   if (currentPath === 'resume') {
     return (
       <MotionConfig reducedMotion="user">
@@ -246,7 +133,11 @@ export default function App() {
             }}
           />
         )}
-        <div className="scroll-progress-bar" aria-hidden="true" />
+        <motion.div
+          className="scroll-progress-bar"
+          style={{ scaleX }}
+          aria-hidden="true"
+        />
         <PlexusBackground />
         <Navbar
           activeSection={activeSection}
@@ -263,7 +154,7 @@ export default function App() {
           <Certifications />
           <Contact />
         </main>
-        <Footer />
+        <Footer onOpenResume={navigateToResume} />
         <BackToTop />
         <ProjectModal
           activeProjectId={activeModalId}

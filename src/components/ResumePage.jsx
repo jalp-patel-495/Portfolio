@@ -13,8 +13,8 @@ export default function ResumePage({ onBack }) {
   return (
     <div className="resume-page-wrapper" style={{
       minHeight: '100vh',
-      backgroundColor: '#0f0f1b',
-      color: '#1a1a1a',
+      backgroundColor: '#F4F4F5',
+      color: '#101114',
       padding: '30px 15px',
       display: 'flex',
       flexDirection: 'column',
@@ -29,19 +29,20 @@ export default function ResumePage({ onBack }) {
         justifyContent: 'space-between',
         alignItems: 'center',
         marginBottom: '20px',
-        background: '#141424',
+        background: '#FFFFFF',
         padding: '14px 20px',
         borderRadius: '12px',
-        border: '1px solid rgba(255,255,255,0.1)'
+        border: '1px solid #E4E4E7',
+        boxShadow: '0 4px 16px rgba(16, 17, 20, 0.06)'
       }}>
         <button
           onClick={onBack}
           style={{
-            background: 'transparent',
-            border: '1px solid rgba(0, 242, 254, 0.4)',
-            color: '#00F2FE',
+            background: '#F4F4F5',
+            border: '1px solid #E4E4E7',
+            color: '#101114',
             padding: '8px 16px',
-            borderRadius: '6px',
+            borderRadius: '8px',
             cursor: 'pointer',
             fontWeight: '600',
             display: 'inline-flex',
@@ -56,13 +57,13 @@ export default function ResumePage({ onBack }) {
           <button
             onClick={handlePrint}
             style={{
-              background: 'linear-gradient(135deg, #00F2FE, #4FACFE)',
+              background: '#101114',
               border: 'none',
-              color: '#040408',
+              color: '#FFFFFF',
               padding: '8px 18px',
-              borderRadius: '6px',
+              borderRadius: '8px',
               cursor: 'pointer',
-              fontWeight: '700',
+              fontWeight: '600',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px'

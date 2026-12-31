@@ -1,8 +1,7 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
+import { motion } from 'framer-motion';
 
-gsap.registerPlugin(ScrollTrigger);
+const easeOutExpo = [0.22, 1, 0.36, 1];
 
 const educationMilestones = [
   {
@@ -26,98 +25,41 @@ const educationMilestones = [
 ];
 
 export default function Education() {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const mm = gsap.matchMedia();
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        gsap.from('.education-title', {
-          y: 28,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.education-title',
-            start: 'top 86%',
-            once: true
-          }
-        });
-
-        gsap.fromTo(
-          '.timeline-line-fill',
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.timeline-wrapper',
-              start: 'top 75%',
-              end: 'bottom 70%',
-              scrub: 0.6
-            }
-          }
-        );
-
-        const items = gsap.utils.toArray('.timeline-item');
-        items.forEach((item, index) => {
-          const dot = item.querySelector('.timeline-dot');
-          const card = item.querySelector('.timeline-card');
-
-          if (dot) {
-            gsap.from(dot, {
-              scale: 0,
-              opacity: 0,
-              duration: 0.45,
-              ease: 'back.out(2)',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: item,
-                start: 'top 82%',
-                once: true
-              }
-            });
-          }
-
-          if (card) {
-            gsap.from(card, {
-              x: index % 2 === 0 ? -36 : 36,
-              y: 20,
-              opacity: 0,
-              duration: 0.7,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: item,
-                start: 'top 82%',
-                once: true
-              }
-            });
-          }
-        });
-      }, sectionRef);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
-
   return (
-    <section id="education" ref={sectionRef}>
-      <h2 className="section-title education-title">Education &amp; Journey</h2>
+    <section id="education">
+      <motion.div
+        className="section-header"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.55, ease: easeOutExpo }}
+      >
+        <span className="section-eyebrow">Academic &amp; Experience</span>
+        <h2 className="section-title">Education &amp; Journey</h2>
+        <p className="section-subtitle">
+          Formal engineering foundations combined with real-world Python backend industry experience.
+        </p>
+      </motion.div>
 
       <div className="timeline-wrapper">
         <div className="timeline-line-track" aria-hidden="true">
-          <div className="timeline-line-fill" />
+          <motion.div
+            className="timeline-line-fill"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: easeOutExpo }}
+          />
         </div>
 
         {educationMilestones.map((item, idx) => (
-          <div
+          <motion.div
             key={item.title}
             className={`timeline-item ${idx % 2 === 0 ? 'left' : 'right'}`}
+            initial={{ opacity: 0, x: idx % 2 === 0 ? -24 : 24, y: 16 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: easeOutExpo, delay: idx * 0.12 }}
           >
             <div className="timeline-dot" aria-hidden="true">
               <span className="timeline-dot-inner" />
@@ -139,7 +81,7 @@ export default function Education() {
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

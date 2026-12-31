@@ -7,7 +7,7 @@ const navItems = [
   { id: 'education', label: 'Education' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
-  { id: 'certifications', label: 'Achievements' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' }
 ];
 
@@ -17,35 +17,35 @@ export default function Navbar({ activeSection, onOpenResume, theme, onToggleThe
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 36);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleMenu = () => {
-    setMenuOpen((prev) => !prev);
-  };
-
-  const handleNavClick = () => {
-    setMenuOpen(false);
-  };
+  const toggleMenu = () => setMenuOpen((prev) => !prev);
+  const handleNavClick = () => setMenuOpen(false);
 
   return (
-    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
-      <div
+    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} aria-label="Primary Navigation">
+      <a
+        href="#home"
         className="logo-brand"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onClick={(e) => {
+          e.preventDefault();
+          setMenuOpen(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       >
         <div className="logo-badge">JP</div>
         <div className="logo-text-group">
           <div className="logo-name">
-            Jalp Patel <span className="logo-dot"></span>
+            Jalp Patel <span className="logo-dot" aria-hidden="true"></span>
           </div>
-          <div className="logo-role">Python Developer Intern</div>
+          <div className="logo-role">Software Developer</div>
         </div>
-      </div>
+      </a>
 
       <ul className={`nav-links ${menuOpen ? 'active' : ''}`}>
         {navItems.map((item) => {
@@ -54,7 +54,7 @@ export default function Navbar({ activeSection, onOpenResume, theme, onToggleThe
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className={isActive ? 'active' : ''}
+                className={`nav-link-item ${isActive ? 'active' : ''}`}
                 onClick={handleNavClick}
               >
                 {item.label}
@@ -62,7 +62,7 @@ export default function Navbar({ activeSection, onOpenResume, theme, onToggleThe
                   <motion.span
                     layoutId="nav-active-indicator"
                     className="nav-active-indicator"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
               </a>
@@ -70,20 +70,48 @@ export default function Navbar({ activeSection, onOpenResume, theme, onToggleThe
           );
         })}
 
-        <li className="nav-action-item">
+        <li className="nav-actions-group">
+          <a
+            href="https://github.com/jalp-patel-495"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-icon-btn"
+            aria-label="GitHub Profile"
+            title="GitHub"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/jalp-patel-8572b8339/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-icon-btn"
+            aria-label="LinkedIn Profile"
+            title="LinkedIn"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+
           <button
             type="button"
             onClick={onToggleTheme}
             className="theme-toggle-btn"
-            aria-label="Toggle Dark / Light Theme"
-            title={theme === 'light' ? 'Switch to Dark Theme' : 'Switch to Light Theme'}
+            aria-label={theme === 'light' ? 'Switch to Obsidian Dark Theme' : 'Switch to White Light Theme'}
+            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to White Mode'}
           >
             {theme === 'light' ? (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
               </svg>
             ) : (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="5"></circle>
                 <line x1="12" y1="1" x2="12" y2="3"></line>
                 <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -96,19 +124,21 @@ export default function Navbar({ activeSection, onOpenResume, theme, onToggleThe
               </svg>
             )}
           </button>
-        </li>
 
-        <li>
           <button
             type="button"
             onClick={() => {
               handleNavClick();
               if (onOpenResume) onOpenResume();
             }}
-            className="btn-primary"
-            style={{ padding: '0.45rem 1.2rem', fontSize: '0.85rem', cursor: 'pointer' }}
+            className="nav-resume-btn"
           >
-            View Resume
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Resume
           </button>
         </li>
       </ul>
