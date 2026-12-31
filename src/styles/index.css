@@ -1152,6 +1152,10 @@ section {
     margin-bottom: 1rem;
 }
 
+.timeline-desc:last-child {
+    margin-bottom: 0;
+}
+
 .timeline-tags {
     display: flex;
     flex-wrap: wrap;

@@ -19,8 +19,8 @@ const educationMilestones = [
     title: 'Python Developer Intern',
     institution: 'Axisray',
     description:
-      'Contributing to Python development, backend engineering workflows, REST API architecture, and full-stack web applications using modern frameworks.',
-    tags: ['Python', 'Backend Engineering', 'REST APIs', 'Full-Stack']
+      'Working as a Python Developer Intern, focusing on Python programming, backend development, database management, application logic, and writing clean, efficient, and maintainable Python code.',
+    tags: []
   }
 ];
 
@@ -73,13 +73,15 @@ export default function Education() {
               <h3 className="timeline-title">{item.title}</h3>
               <div className="timeline-institution">{item.institution}</div>
               <p className="timeline-desc">{item.description}</p>
-              <div className="timeline-tags">
-                {item.tags.map((tag) => (
-                  <span key={tag} className="tech-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              {item.tags && item.tags.length > 0 && (
+                <div className="timeline-tags">
+                  {item.tags.map((tag) => (
+                    <span key={tag} className="tech-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </motion.div>
         ))}
