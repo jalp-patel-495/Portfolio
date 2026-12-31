@@ -18,7 +18,7 @@ import BackToTop from './components/BackToTop';
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [activeModalId, setActiveModalId] = useState(null);
-  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme-mode') || 'light');
+  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme-v3') || 'dark');
   const [currentPath, setCurrentPath] = useState(
     window.location.pathname === '/resume' || window.location.hash === '#/resume'
       ? 'resume'
@@ -45,7 +45,7 @@ export default function App() {
   // Sync theme with DOM and localStorage
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme-mode', theme);
+    localStorage.setItem('portfolio-theme-v3', theme);
   }, [theme]);
 
   const toggleTheme = () => {

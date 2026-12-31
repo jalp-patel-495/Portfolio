@@ -44,22 +44,22 @@
 }
 
 [data-theme="dark"] {
-    --bg-primary: #101114;
-    --bg-secondary: #16171C;
-    --bg-surface: #1E2026;
-    --bg-card: #18191F;
-    --bg-card-hover: #202229;
-    --glass-bg: rgba(16, 17, 20, 0.84);
+    --bg-primary: #080808;
+    --bg-secondary: #101114;
+    --bg-surface: #18191E;
+    --bg-card: #121317;
+    --bg-card-hover: #1A1B21;
+    --glass-bg: rgba(8, 8, 8, 0.82);
 
     --obsidian: #F5F5F7;
     --obsidian-soft: #E5E7EB;
     --silver-primary: #C0C0C0;
     --silver-accent: #E5E7EB;
     --silver-muted: #71717A;
-    --silver-border: #2B2D35;
+    --silver-border: #26272F;
     --highlight: #FFFFFF;
 
-    --border-color: #2B2D35;
+    --border-color: #26272F;
     --border-hover: #71717A;
 
     --text-primary: #F5F5F7;
@@ -67,7 +67,7 @@
     --text-muted: #71717A;
 
     --btn-bg: #F5F5F7;
-    --btn-text: #101114;
+    --btn-text: #080808;
 
     --accent-cyan: #E5E7EB;
     --accent-blue: #C0C0C0;
@@ -99,6 +99,8 @@ html, body {
 }
 
 main {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
@@ -143,7 +145,7 @@ textarea:focus-visible {
     background: var(--text-secondary);
 }
 
-/* App Container & Subtle Architectural Background */
+/* App Container & Full-Viewport Architectural Background */
 .app-container {
     position: relative;
     z-index: 1;
@@ -153,60 +155,67 @@ textarea:focus-visible {
     overflow-x: clip;
 }
 
-.bg-grid-pattern {
+.bg-stage {
     position: fixed;
     inset: 0;
-    z-index: -3;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
     pointer-events: none;
-    background-image: radial-gradient(rgba(16, 17, 20, 0.07) 1px, transparent 1px);
-    background-size: 28px 28px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%);
+    overflow: hidden;
+    background-color: var(--bg-primary);
+}
+
+.bg-grid-pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(16, 17, 20, 0.06) 1px, transparent 1px);
+    background-size: 30px 30px;
 }
 
 [data-theme="dark"] .bg-grid-pattern {
-    background-image: radial-gradient(rgba(229, 231, 235, 0.07) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(229, 231, 235, 0.045) 1px, transparent 1px);
 }
 
 .bg-glow-1, .bg-glow-2 {
-    position: fixed;
-    width: 520px;
-    height: 520px;
+    position: absolute;
+    width: min(62vw, 680px);
+    height: min(62vw, 680px);
     border-radius: 50%;
-    filter: blur(120px);
-    z-index: -2;
+    filter: blur(115px);
     pointer-events: none;
-    opacity: 0.45;
+    opacity: 0.42;
 }
 .bg-glow-1 {
-    top: -160px;
-    left: -140px;
-    background: radial-gradient(circle, rgba(228, 228, 231, 0.6), transparent 70%);
+    top: -18%;
+    left: -12%;
+    background: radial-gradient(circle, rgba(228, 228, 231, 0.55), transparent 70%);
 }
 .bg-glow-2 {
-    bottom: -160px;
-    right: -140px;
-    background: radial-gradient(circle, rgba(212, 212, 216, 0.5), transparent 70%);
+    bottom: -18%;
+    right: -12%;
+    background: radial-gradient(circle, rgba(212, 212, 216, 0.45), transparent 70%);
 }
 
 [data-theme="dark"] .bg-glow-1 {
-    opacity: 0.08;
-    background: radial-gradient(circle, rgba(229, 231, 235, 0.55), transparent 70%);
+    opacity: 0.11;
+    background: radial-gradient(circle, rgba(229, 231, 235, 0.48), transparent 70%);
 }
 [data-theme="dark"] .bg-glow-2 {
-    opacity: 0.08;
-    background: radial-gradient(circle, rgba(161, 161, 170, 0.45), transparent 70%);
+    opacity: 0.09;
+    background: radial-gradient(circle, rgba(161, 161, 170, 0.42), transparent 70%);
 }
 
 #canvas-3d {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
     pointer-events: none;
-    opacity: 0.55;
 }
 
 /* Scroll Progress Bar */
@@ -2008,9 +2017,17 @@ textarea.form-input {
    ========================================================================== */
 
 .footer {
+    position: relative;
+    z-index: 2;
     border-top: 1px solid var(--border-color);
-    background: var(--bg-secondary);
+    background: rgba(248, 249, 250, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     padding: 2.5rem 6%;
+}
+
+[data-theme="dark"] .footer {
+    background: rgba(12, 12, 15, 0.86);
 }
 
 .footer-inner {
@@ -2109,7 +2126,7 @@ textarea.form-input {
 }
 
 [data-theme="dark"] #intro {
-    background: radial-gradient(circle at 50% 45%, #181920 0%, #101114 75%);
+    background: radial-gradient(circle at 50% 45%, #121318 0%, #080808 75%);
 }
 
 .intro-ambient-light {

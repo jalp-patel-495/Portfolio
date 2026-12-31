@@ -2,28 +2,70 @@ import React, { useEffect, useRef } from 'react';
 
 export default function PlexusBackground() {
   const canvasRef = useRef(null);
+  const stageRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const stage = stageRef.current;
+    if (!canvas || !stage) return;
 
     const ctx = canvas.getContext('2d');
-    let animationFrameId;
+    if (!ctx) return;
 
+    let animationFrameId = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = window.devicePixelRatio || 1;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const focalLength = 540;
+    const nodes = [];
+    const dust = [];
+
+    const createNode = (w, h) => ({
+      x: (Math.random() - 0.5) * w * 1.45,
+      y: (Math.random() - 0.5) * h * 1.45,
+      z: Math.random() * 260 - 60,
+      vx: (Math.random() - 0.5) * 0.36,
+      vy: (Math.random() - 0.5) * 0.36,
+      vz: (Math.random() - 0.5) * 0.18
+    });
+
+    const createDust = (w, h) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: (Math.random() - 0.5) * 0.18,
+      r: Math.random() * 1.3 + 0.5,
+      alpha: Math.random() * 0.35 + 0.12
+    });
+
+    const syncParticleDensity = (w, h) => {
+      const targetNodes = Math.min(110, Math.max(38, Math.round((w * h) / 16500)));
+      const targetDust = Math.min(90, Math.max(32, Math.round((w * h) / 21000)));
+
+      while (nodes.length < targetNodes) nodes.push(createNode(w, h));
+      if (nodes.length > targetNodes) nodes.length = targetNodes;
+
+      while (dust.length < targetDust) dust.push(createDust(w, h));
+      if (dust.length > targetDust) dust.length = targetDust;
+
+      // Clamp any out-of-range dust particles cleanly after viewport shrinks
+      dust.forEach((p) => {
+        if (p.x > w) p.x = Math.random() * w;
+        if (p.y > h) p.y = Math.random() * h;
+      });
+    };
 
     const updateCanvasSize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = window.devicePixelRatio || 1;
+      const rect = stage.getBoundingClientRect();
+      width = Math.max(1, Math.round(rect.width || window.innerWidth));
+      height = Math.max(1, Math.round(rect.height || window.innerHeight));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      syncParticleDensity(width, height);
     };
 
     updateCanvasSize();
@@ -38,95 +80,106 @@ export default function PlexusBackground() {
       targetMouseY = e.clientY;
     };
 
-    const handleResize = () => {
-      updateCanvasSize();
-    };
-
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', updateCanvasSize);
 
-    const numNodes = 64;
-    const nodes = [];
-
-    for (let i = 0; i < numNodes; i++) {
-      nodes.push({
-        x: (Math.random() - 0.5) * width * 1.5,
-        y: (Math.random() - 0.5) * height * 1.5,
-        z: Math.random() * 400 - 100,
-        vx: (Math.random() - 0.5) * 0.42,
-        vy: (Math.random() - 0.5) * 0.42,
-        vz: (Math.random() - 0.5) * 0.25
-      });
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(updateCanvasSize);
+      resizeObserver.observe(stage);
     }
 
-    const focalLength = 360;
+    const prefersReducedMotion = () =>
+      Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    const animate = () => {
+    const drawFrame = (shouldStep) => {
       ctx.clearRect(0, 0, width, height);
 
-      mouseX += (targetMouseX - mouseX) * 0.05;
-      mouseY += (targetMouseY - mouseY) * 0.05;
+      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
 
-      const rotY = (mouseX - width / 2) * 0.00014;
-      const rotX = (mouseY - height / 2) * 0.00014;
+      if (shouldStep) {
+        mouseX += (targetMouseX - mouseX) * 0.05;
+        mouseY += (targetMouseY - mouseY) * 0.05;
+      }
+
+      // Draw subtle uniform ambient silver/gray micro-particles across full viewport
+      for (let i = 0; i < dust.length; i++) {
+        const d = dust[i];
+        if (shouldStep) {
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.x < 0) d.x = width;
+          if (d.x > width) d.x = 0;
+          if (d.y < 0) d.y = height;
+          if (d.y > height) d.y = 0;
+        }
+        ctx.fillStyle = isDark
+          ? `rgba(192, 192, 200, ${d.alpha})`
+          : `rgba(82, 82, 91, ${d.alpha * 0.55})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const rotY = (mouseX - width / 2) * 0.0001;
+      const rotX = (mouseY - height / 2) * 0.0001;
+      const boundX = width * 0.78;
+      const boundY = height * 0.78;
 
       const projected = [];
 
-      nodes.forEach((node) => {
-        node.x += node.vx;
-        node.y += node.vy;
-        node.z += node.vz;
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+        if (shouldStep) {
+          node.x += node.vx;
+          node.y += node.vy;
+          node.z += node.vz;
 
-        const boundX = width * 0.78;
-        const boundY = height * 0.78;
+          if (node.x < -boundX) node.x = boundX;
+          if (node.x > boundX) node.x = -boundX;
+          if (node.y < -boundY) node.y = boundY;
+          if (node.y > boundY) node.y = -boundY;
+          if (node.z < -60) node.z = 200;
+          if (node.z > 200) node.z = -60;
+        }
 
-        if (node.x < -boundX) node.x = boundX;
-        if (node.x > boundX) node.x = -boundX;
-        if (node.y < -boundY) node.y = boundY;
-        if (node.y > boundY) node.y = -boundY;
-        if (node.z < -100) node.z = 300;
-        if (node.z > 300) node.z = -100;
+        const x1 = node.x * Math.cos(rotY) + node.z * Math.sin(rotY);
+        const z1 = -node.x * Math.sin(rotY) + node.z * Math.cos(rotY);
+        const y2 = node.y * Math.cos(rotX) - z1 * Math.sin(rotX);
+        const z2 = node.y * Math.sin(rotX) + z1 * Math.cos(rotX);
 
-        const x = node.x;
-        const y = node.y;
-        const z = node.z;
-
-        const x1 = x * Math.cos(rotY) + z * Math.sin(rotY);
-        const z1 = -x * Math.sin(rotY) + z * Math.cos(rotY);
-
-        const y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX);
-        const z2 = y * Math.sin(rotX) + z1 * Math.cos(rotX);
-
-        if (focalLength + z2 <= 20) return;
+        if (focalLength + z2 <= 40) continue;
 
         const scale = focalLength / (focalLength + z2);
         const px = x1 * scale + width / 2;
         const py = y2 * scale + height / 2;
 
-        projected.push({ x: px, y: py, scale, z: z2 });
-      });
+        if (px >= -80 && px <= width + 80 && py >= -80 && py <= height + 80) {
+          projected.push({ x: px, y: py, scale, z: z2 });
+        }
+      }
 
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const linkDist = Math.min(175, Math.max(115, Math.min(width, height) * 0.22));
 
-      // Subtle architectural connecting lines
+      // Connecting constellation lines
       for (let i = 0; i < projected.length; i++) {
+        const p1 = projected[i];
         for (let j = i + 1; j < projected.length; j++) {
-          const p1 = projected[i];
           const p2 = projected[j];
-
           const dx = p1.x - p2.x;
           const dy = p1.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < 155) {
-            const rawAlpha = (1 - dist / 155) * (isDark ? 0.16 : 0.11) * Math.min(p1.scale, p2.scale);
-            const alpha = Math.max(0, Math.min(0.22, rawAlpha));
+          if (distSq < linkDist * linkDist) {
+            const dist = Math.sqrt(distSq);
+            const rawAlpha = (1 - dist / linkDist) * (isDark ? 0.22 : 0.12) * Math.min(p1.scale, p2.scale);
+            const alpha = Math.max(0, Math.min(0.26, rawAlpha));
 
             if (alpha > 0.01) {
               ctx.strokeStyle = isDark
-                ? `rgba(192, 192, 192, ${alpha})`
-                : `rgba(16, 17, 20, ${alpha})`;
-              ctx.lineWidth = Math.max(0.4, 0.85 * Math.min(p1.scale, p2.scale));
+                ? `rgba(192, 192, 198, ${alpha})`
+                : `rgba(24, 24, 27, ${alpha})`;
+              ctx.lineWidth = Math.max(0.45, 0.85 * Math.min(p1.scale, p2.scale));
               ctx.beginPath();
               ctx.moveTo(p1.x, p1.y);
               ctx.lineTo(p2.x, p2.y);
@@ -137,17 +190,20 @@ export default function PlexusBackground() {
       }
 
       // Subtle mouse proximity lines
-      projected.forEach((p) => {
+      const pointerDist = linkDist * 1.1;
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
         const dx = p.x - mouseX;
         const dy = p.y - mouseY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+        const distSq = dx * dx + dy * dy;
 
-        if (dist < 165) {
-          const alpha = (1 - dist / 165) * (isDark ? 0.24 : 0.16) * p.scale;
+        if (distSq < pointerDist * pointerDist) {
+          const dist = Math.sqrt(distSq);
+          const alpha = (1 - dist / pointerDist) * (isDark ? 0.3 : 0.16) * p.scale;
           if (alpha > 0.01) {
             ctx.strokeStyle = isDark
-              ? `rgba(229, 231, 235, ${Math.min(0.26, alpha)})`
-              : `rgba(16, 17, 20, ${Math.min(0.22, alpha)})`;
+              ? `rgba(229, 231, 235, ${Math.min(0.32, alpha)})`
+              : `rgba(16, 17, 20, ${Math.min(0.2, alpha)})`;
             ctx.lineWidth = 0.9;
             ctx.beginPath();
             ctx.moveTo(mouseX, mouseY);
@@ -155,26 +211,28 @@ export default function PlexusBackground() {
             ctx.stroke();
           }
         }
-      });
+      }
 
-      // Crisp node dots
-      projected.forEach((p) => {
-        const radius = Math.max(1, p.scale * 1.9);
-        const rawAlpha = (400 - p.z) / 500;
-        const alpha = Math.max(0.1, Math.min(0.45, rawAlpha));
+      // Crisp silver/gray node dots
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
+        const radius = Math.max(1.1, p.scale * 2.0);
+        const rawAlpha = (280 - p.z) / 360;
+        const alpha = Math.max(0.18, Math.min(0.65, rawAlpha));
 
         ctx.fillStyle = isDark
-          ? `rgba(229, 231, 235, ${alpha * 0.55})`
-          : `rgba(82, 82, 91, ${alpha * 0.45})`;
+          ? `rgba(228, 228, 231, ${alpha * 0.72})`
+          : `rgba(82, 82, 91, ${alpha * 0.48})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
         ctx.fill();
-      });
+      }
+    };
 
-      const prefersReduced =
-        window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!prefersReduced) {
+    const animate = () => {
+      const reduced = prefersReducedMotion();
+      drawFrame(!reduced);
+      if (!reduced) {
         animationFrameId = requestAnimationFrame(animate);
       }
     };
@@ -183,17 +241,18 @@ export default function PlexusBackground() {
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', updateCanvasSize);
+      if (resizeObserver) resizeObserver.disconnect();
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
-    <>
+    <div className="bg-stage" ref={stageRef} aria-hidden="true">
+      <div className="bg-grid-pattern" />
+      <div className="bg-glow-1" />
+      <div className="bg-glow-2" />
       <canvas id="canvas-3d" ref={canvasRef} />
-      <div className="bg-grid-pattern" aria-hidden="true" />
-      <div className="bg-glow-1" aria-hidden="true" />
-      <div className="bg-glow-2" aria-hidden="true" />
-    </>
+    </div>
   );
 }
