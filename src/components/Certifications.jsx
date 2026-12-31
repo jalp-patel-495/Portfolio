@@ -150,7 +150,7 @@ export default function Certifications() {
             </svg>
           </div>
           <span className="achievement-kicker">GitHub Portfolio</span>
-          <div className="achievement-stat">7+ Projects</div>
+          <div className="achievement-stat">6+ Projects</div>
           <p className="achievement-desc">
             Open-source repositories across Python, FastAPI, Django, React.js, and Java @jalp-patel-495.
           </p>

@@ -95,7 +95,7 @@ export default function About() {
                 <div className="about-metric-label">Python Intern</div>
               </div>
               <div className="about-metric-card">
-                <div className="about-metric-val">7 Projects</div>
+                <div className="about-metric-val">6 Projects</div>
                 <div className="about-metric-label">Full-Stack &amp; AI</div>
               </div>
               <div className="about-metric-card">

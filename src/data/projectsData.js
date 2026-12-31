@@ -77,18 +77,5 @@ export const projectsData = {
       "Low-Stock Alerts: Automated warnings when inventory drops below threshold limits."
     ],
     github: "https://github.com/jalp-patel-495/Pharmacy-Management-System"
-  },
-  guessing: {
-    id: "guessing",
-    title: "Number Guessing Game",
-    image: "/project-guessing.webp",
-    tech: ["Python", "Algorithms", "Randomization"],
-    desc: "An interactive CLI game showcasing Python scripts, random generators, logic checks, and variable constraints.",
-    features: [
-      "Variable Difficulty: Play with custom spans (1-50, 1-100, 1-500) and attempts.",
-      "High Scores Board: Locally cached file storing lowest guesses and player names.",
-      "Real-time Clues: Smart hints advising player if their guess is too low, high, or close."
-    ],
-    github: "https://github.com/jalp-patel-495/Number-Guessing-Game-with-Python"
   }
 };

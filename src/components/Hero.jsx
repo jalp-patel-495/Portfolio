@@ -178,7 +178,7 @@ export default function Hero({ onOpenResume, introActive = false }) {
                 <span>Sem 4 SPI</span>
               </div>
               <div className="hero-dev-metric">
-                <strong>7+</strong>
+                <strong>6+</strong>
                 <span>Projects Built</span>
               </div>
               <div className="hero-dev-metric">
