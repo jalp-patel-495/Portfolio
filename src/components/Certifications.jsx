@@ -40,42 +40,42 @@ export default function Certifications() {
       title: 'Introduction to Java',
       issuer: 'LearnQuest',
       badge: 'LearnQuest',
-      link: 'https://www.coursera.org/learn/intro-to-java-learnquest',
+      link: 'https://www.coursera.org/account/accomplishments/verify/NGFDZ1R6BGGZ',
       isVerified: true
     },
     {
       title: 'Exploratory Data Analysis for Machine Learning',
       issuer: 'IBM',
       badge: 'IBM',
-      link: 'https://www.coursera.org/learn/exploratory-data-analysis-for-machine-learning',
+      link: 'https://www.coursera.org/account/accomplishments/verify/AG8YNWDETY2I',
       isVerified: true
     },
     {
       title: 'Crash Course on Python',
       issuer: 'Google',
       badge: 'Google',
-      link: 'https://www.coursera.org/learn/python-crash-course',
+      link: 'https://www.coursera.org/account/accomplishments/verify/VNRXL0G4GU2L',
       isVerified: true
     },
     {
       title: 'Introduction to HTML, CSS & JavaScript',
       issuer: 'IBM',
       badge: 'IBM',
-      link: 'https://www.coursera.org/learn/introduction-to-html-css-and-javascript',
+      link: 'https://www.coursera.org/account/accomplishments/verify/GZBJRQ3WXN7D',
       isVerified: true
     },
     {
       title: 'Introduction to AI',
       issuer: 'Google',
       badge: 'Google',
-      link: 'https://www.coursera.org/learn/google-ai-essentials',
+      link: 'https://www.coursera.org/account/accomplishments/verify/6Z0Z35H3EXW9',
       isVerified: true
     },
     {
-      title: 'Introduction to Artificial Intelligence (AI)',
+      title: 'AI Foundations: How Artificial Intelligence Works',
       issuer: 'IBM',
       badge: 'IBM',
-      link: 'https://www.coursera.org/learn/introduction-to-ai',
+      link: 'https://www.coursera.org/account/accomplishments/verify/QNLLRGGH636N',
       isVerified: true
     }
   ];
