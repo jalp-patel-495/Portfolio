@@ -10,8 +10,8 @@ const educationMilestones = [
     title: 'B.E. in Computer Engineering',
     institution: 'L.J. Institute of Engineering and Technology (LJ University), Ahmedabad',
     description:
-      'Pursuing Bachelor of Engineering in Computer Engineering with a focus on Data Structures, Object-Oriented Programming, Database Management Systems, and Operating Systems.',
-    tags: ['Data Structures', 'OOP', 'DBMS', 'Operating Systems']
+      'Currently pursuing a Bachelor of Engineering in Computer Engineering, gaining knowledge and practical experience in Java, Python, Data Structures, Object-Oriented Programming, Database Management Systems, Full Stack Web Development, Operating Systems, and Python Developer Engineering.',
+    tags: ['Java', 'Python', 'Data Structures', 'OOP', 'DBMS', 'Full Stack Web', 'Operating Systems']
   },
   {
     period: 'Present',
